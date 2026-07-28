@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-check',
+  selector: 'app-check-icon',
   imports: [],
   template: `
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
@@ -20,4 +20,4 @@ import { Component } from '@angular/core';
   `,
   styles: ``,
 })
-export class Check {}
+export class CheckIcon {}
