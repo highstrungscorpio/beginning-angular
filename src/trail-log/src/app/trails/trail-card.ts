@@ -1,10 +1,12 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
-import { Trail } from './types';
+import { Component, input, inject } from '@angular/core';
+import { TrailModel } from './types';
+import { trailsStore } from './services/trails-store';
+import { MilesToFeetPipe } from './pipes/miles-feet';
 
 @Component({
   selector: 'app-trails-trail-card',
-  imports: [TitleCasePipe],
+  imports: [TitleCasePipe, MilesToFeetPipe],
   templateUrl: './trail-card.html',
   styleUrl: `./trail-card.css`,
   host: {
@@ -13,9 +15,10 @@ import { Trail } from './types';
   },
 })
 export class TrailCard {
-  readonly trail = input.required<Trail>();
+  readonly trail = input.required<TrailModel>();
+  readonly store = inject(trailsStore);
 
   protected toggleFavorite() {
-    //this.favorite.set(!this.favorite());
+    this.store.toggleFavorite(this.trail().id);
   }
 }

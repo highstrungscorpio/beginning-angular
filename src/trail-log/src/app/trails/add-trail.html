@@ -1,0 +1,37 @@
+<p>Add a trail?</p>
+
+<form class="flex flex-col gap-4 max-w-lg" [formRoot]="form">
+  <div class="flex flex-col w-full">
+    <label for="name">Name</label>
+    <input class="input" type="text" [formField]="form.name" />
+    @let field = form.name();
+    @if (field.touched() && field.invalid()) {
+      @for (error of field.errorSummary(); track error.kind) {
+        <span class="label text-error text-xs">{{ error.message }}</span>
+      }
+    }
+  </div>
+  <div class="flex flex-col w-full">
+    <label for="miles">Miles</label>
+    <input class="input" type="number" [formField]="form.miles" />
+    @let fieldM = form.miles();
+    @if (fieldM.touched() && fieldM.invalid()) {
+      @for (error of fieldM.errorSummary(); track error.kind) {
+        <span class="label text-error text-xs">{{ error.message }}</span>
+      }
+    }
+  </div>
+
+  <div class="flex flex-col w-full">
+    <label for="difficulty">Difficulty</label>
+    <select class="input" [formField]="form.difficulty">
+      @for (level of levels; track level) {
+        <option [value]="level">{{ level | titlecase }}</option>
+      }
+    </select>
+  </div>
+  <button type="submit" class="btn btn-secondary" [ariaDisabled]="form().invalid()">
+    Add Trail
+  </button>
+  <a routerLink="" class="btn btn-accent">Cancel</a>
+</form>

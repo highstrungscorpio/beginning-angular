@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+
+import { RouterOutlet } from '@angular/router';
+import { StellarOverlayComponent } from '@hypertheory-labs/stellar-ng-devtools';
 import { PageHeader } from './headings/page-header/page-header';
-import { TrailList } from './trails/trails-list';
 
 @Component({
   selector: 'app-root',
-  imports: [PageHeader, TrailList],
+  imports: [PageHeader, StellarOverlayComponent, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  protected readonly title = signal('trail-log');
+}

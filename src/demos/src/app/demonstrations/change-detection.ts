@@ -1,49 +1,33 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { CounterReset } from './counter-reset';
+import { counterStore } from './counter-store';
 import { FizzBuzz } from './fizz-buzz';
+import { MathButton } from './math-button';
 
 @Component({
   selector: 'app-change-detection',
-  imports: [FizzBuzz],
+  imports: [FizzBuzz, CounterReset, MathButton],
   template: `
     <div class="p-4">
-      <p>Hello from {{ myName() }} btw the number is even? {{ isEven() }}</p>
-      <button (click)="myName.update((m) => m.toUpperCase())" class="btn btn-circle btn-error">
-        XX
-      </button>
-      <button (click)="current.update((c) => c - 1)" class="btn btn-sm btn-primary">-</button>
-      <span class="p-2">{{ current() }}</span>
-      <button (click)="current.update((c) => c + 1)" class="btn btn-sm btn-primary">+</button>
+      <button appMathButton (click)="service.decrement()">-</button>
+      <span class="p-2">{{ service.current() }}</span>
+      <button appMathButton (click)="service.increment()">+</button>
     </div>
 
-    <app-counter-fizzbuzz [num]="current()" [message]="myName()" />
+    <app-counter-fizzbuzz
+      (fizzbuzzAchieved)="onFizzbuzz($event)"
+      [whatToShowIfThereIsNothingToShow]="myName()"
+    />
+
+    <app-counter-reset />
   `,
   styles: ``,
 })
 export class ChangeDetection {
-  current = signal(0);
+  service = inject(counterStore);
+  myName = signal('Neither fizz, nor buzz, nor ');
 
-  myName = signal('Jeff');
-
-  isEven = computed(() => {
-    // it will track JUST the signal referred to inside this function - not EVERY singal.
-    // when those signals produce a new value, this will be re-evaluated
-
-    const c = this.current();
-
-    if (c === 0) {
-      return false;
-    }
-    return c % 2 === 0;
-  });
-
-  increment() {
-    this.current.set(this.current() + 1);
-    // this.myName = this.myName.toUpperCase();
+  onFizzbuzz(s: string) {
+    console.log(s);
   }
-
-  // before this runs, get a look at the state of this component and it's children
-  decrement() {
-    this.current.update((current) => current - 1);
-  }
-  // after this runs, compare and update anything that changed.
 }

@@ -1,4 +1,5 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
+import { counterStore } from './counter-store';
 
 @Component({
   selector: 'app-counter-fizzbuzz',
@@ -15,22 +16,24 @@ import { Component, computed, input, signal } from '@angular/core';
         <p>FIZZBUZZ!!!</p>
       }
       @case ('none') {
-        <p>{{ message() }}</p>
+        <p>{{ whatToShowIfThereIsNothingToShow() }}</p>
       }
     }
   `,
   styles: ``,
 })
 export class FizzBuzz {
-  num = input.required<number>();
-  message = input('boring');
+  service = inject(counterStore);
 
-  fizzBuzz = computed(() => {
-    const c = this.num();
-    if (c === 0) {
-      return 'none';
-    }
+  whatToShowIfThereIsNothingToShow = input('boring');
+  fizzbuzzAchieved = output<string>();
+
+  fizzBuzz = computed<'fizz' | 'buzz' | 'fizzbuzz' | 'none'>(() => {
+    const c = this.service.current();
+
     if (c % 3 === 0 && c % 5 === 0) {
+      // if we hit fizzbuzz, I want to let the parent component know this happened.
+      this.fizzbuzzAchieved.emit('They got fizzbuzz');
       return 'fizzbuzz';
     }
     if (c % 3 === 0) {
@@ -39,6 +42,10 @@ export class FizzBuzz {
     if (c % 5 === 0) {
       return 'buzz';
     }
-    return 'none';
+    if (c === 0) {
+      return 'none';
+    } else {
+      return 'none';
+    }
   });
 }
